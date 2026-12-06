@@ -16,4 +16,13 @@ model Category {
   id    Int  @id @default(autoincrement())
   nome  String
   icone String?
+  products Product[]
+}
+
+model Product {
+  id    Int  @id @default(autoincrement())
+  nome  String
+  descricao String?
+  categoryId  Int                 
+  category    Category @relation(fields: [categoryId], references: [id])   
 }
