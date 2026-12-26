@@ -1,32 +1,32 @@
 import { prisma } from "../lib/prisma";
 
-export async function listarTodos(){
+export async function listAll(){
     return prisma.product.findMany({
         include: { category: true },
     });
 }
 
-export async function criar(nome: string, categoryId: number, descricao?: string){
+export async function create(nome: string, categoryId: number, descricao?: string){
     return prisma.product.create({
-        data: { nome, descricao: descricao ?? null, categoryId}
+        data: { nome, categoryId,descricao: descricao ?? null}
     });
 }
 
-export async function buscarPorId(id: number){
+export async function findByID(id: number){
     return prisma.product.findUnique({
         where: {id},
         include: { category: true },
     });
 }
 
-export async function atualizar(id: number, nome: string, categoryId: number, descricao?: string){
+export async function update(id: number, nome: string, categoryId: number, descricao?: string){
     return prisma.product.update({
         where: {id},
         data: {nome, descricao: descricao ?? null, categoryId}
     });
 }
 
-export async function excluir(id: number){
+export async function delet(id: number){
     return prisma.product.delete({
         where: {id}
     });
