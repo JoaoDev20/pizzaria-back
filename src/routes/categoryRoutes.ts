@@ -7,7 +7,7 @@ categoryRouter.get("/list", categoryController.list);
 categoryRouter.post("/create", categoryController.create);
 categoryRouter.get("/search/:id", categoryController.search)
 categoryRouter.put("/update/:id", categoryController.update)
-categoryRouter.delete("/delete/:id", categoryController.delet)
+categoryRouter.delete("/remove/:id", categoryController.remove)
 
 
 export { categoryRouter }

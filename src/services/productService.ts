@@ -2,7 +2,7 @@ import { prisma } from "../lib/prisma";
 
 export async function listAll(){
     return prisma.product.findMany({
-        include: { category: true, size: true },
+        include: { category: true, sizes: true },
     });
 }
 
@@ -15,7 +15,7 @@ export async function create(nome: string, categoryId: number, descricao?: strin
 export async function findByID(id: number){
     return prisma.product.findUnique({
         where: {id},
-        include: { category: true, size: true},
+        include: { category: true, sizes: true},
     });
 }
 

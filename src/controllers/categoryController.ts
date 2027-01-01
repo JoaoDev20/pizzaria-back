@@ -68,7 +68,7 @@ export async function update(req: Request, res: Response){
   }
 }
 
-export async function delet(req: Request, res: Response){
+export async function remove(req: Request, res: Response){
     try{
       const {id} = req.params;
       const idNumber = Number(id);
